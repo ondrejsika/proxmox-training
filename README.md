@@ -835,6 +835,17 @@ apt update
 apt install --reinstall grub-efi-amd64
 ```
 
+Install Intel microcode (Intel CPUs only, needs the `non-free-firmware` component)
+
+```
+cp /etc/apt/sources.list /root/sources.list.bak
+sed -i -E '/^deb .*debian\.org/ s/ main contrib$/ main contrib non-free-firmware/' /etc/apt/sources.list
+cat /etc/apt/sources.list
+
+apt update
+apt install intel-microcode
+```
+
 check
 
 ```
