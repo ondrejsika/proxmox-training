@@ -845,7 +845,9 @@ Switch the repos to Trixie
 
 ```
 sed -i 's/bookworm/trixie/g' /etc/apt/sources.list
-grep -rn -e bookworm -e pve /etc/apt/sources.list /etc/apt/sources.list.d/
+
+# remove old PVE 8 (bookworm) repos, replaced by the .sources files below
+rm -f /etc/apt/sources.list.d/pve-no-subscription.list /etc/apt/sources.list.d/pve-enterprise.list
 ```
 
 ```
@@ -858,9 +860,27 @@ Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
 EOF
 ```
 
+Keep the enterprise repo disabled
+
 ```
-apt update && apt policy   # no bookworm left
-apt dist-upgrade
+cat > /etc/apt/sources.list.d/pve-enterprise.sources <<'EOF'
+Types: deb
+URIs: https://enterprise.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-enterprise
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+Enabled: false
+EOF
+```
+
+Check that no active bookworm repo is left (should print nothing)
+
+```
+grep -rn bookworm /etc/apt/sources.list /etc/apt/sources.list.d/ | grep -v ':#'
+```
+
+```
+apt update && apt dist-upgrade
 ```
 
 Check and reboot
