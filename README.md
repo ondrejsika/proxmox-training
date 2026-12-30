@@ -835,6 +835,12 @@ apt update
 apt install --reinstall grub-efi-amd64
 ```
 
+check
+
+```
+pve8to9 --full
+```
+
 ## Thank you! & Questions?
 
 That's it. Do you have any questions? __Let's go for a beer!__
