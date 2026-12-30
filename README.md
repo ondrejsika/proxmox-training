@@ -841,6 +841,28 @@ check
 pve8to9 --full
 ```
 
+Switch the repos to Trixie
+
+```
+sed -i 's/bookworm/trixie/g' /etc/apt/sources.list
+grep -rn -e bookworm -e pve /etc/apt/sources.list /etc/apt/sources.list.d/
+```
+
+```
+cat > /etc/apt/sources.list.d/proxmox.sources <<'EOF'
+Types: deb
+URIs: http://download.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+EOF
+```
+
+```
+apt update && apt policy   # no bookworm left
+apt dist-upgrade
+```
+
 ## Thank you! & Questions?
 
 That's it. Do you have any questions? __Let's go for a beer!__
