@@ -812,6 +812,20 @@ See:
 
 https://www.zabbix.com/integrations/proxmox
 
+## Upgrade PVE 8 to 9
+
+Update to latest version of Proxmox VE 8
+
+```
+# disable enterprise repos (PVE + Ceph)
+sed -i '/enterprise.proxmox.com/s/^deb/#deb/' /etc/apt/sources.list /etc/apt/sources.list.d/*.list
+
+# enable no-subscription
+echo "deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription" > /etc/apt/sources.list.d/pve-no-subscription.list
+
+apt update && apt dist-upgrade
+```
+
 ## Thank you! & Questions?
 
 That's it. Do you have any questions? __Let's go for a beer!__
