@@ -863,6 +863,13 @@ apt update && apt policy   # no bookworm left
 apt dist-upgrade
 ```
 
+Check and reboot
+
+```
+pve8to9 --full
+reboot
+```
+
 ## Thank you! & Questions?
 
 That's it. Do you have any questions? __Let's go for a beer!__
