@@ -826,6 +826,15 @@ echo "deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription" >
 apt update && apt dist-upgrade
 ```
 
+Update package `systemd-boot` to `grub-efi-amd64`
+
+```
+apt remove systemd-boot -y
+echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | debconf-set-selections -v -u
+apt update
+apt install --reinstall grub-efi-amd64
+```
+
 ## Thank you! & Questions?
 
 That's it. Do you have any questions? __Let's go for a beer!__
